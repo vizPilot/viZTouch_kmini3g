@@ -1,2 +1,2 @@
-# viZTouch_kmini3g
-touch for Galaxy S5 Mini Duos (kmini3g)
+# viZTouch for Galaxy S5 Mini Duos (kmini3g)
+for Windows RT 8.1 (tested using Windows RT 8.1 Setup)
