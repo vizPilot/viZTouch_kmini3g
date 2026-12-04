@@ -1,0 +1,54 @@
+; VizTouch - touch HID minidriver (KMDF + mshidkmdf) for Galaxy S5 Mini
+[Version]
+Signature="$WINDOWS NT$"
+Class=HIDClass
+ClassGuid={745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Provider=%Provider%
+DriverVer=12/01/2026,1.0.0.0
+CatalogFile=viztouch.cat
+
+[DestinationDirs]
+DefaultDestDir=12
+
+[SourceDisksNames]
+1=%Disk%,,,""
+[SourceDisksFiles]
+viztouch.sys=1
+
+[Manufacturer]
+%Mfg%=Std,NTARM
+
+[Std.NTARM]
+%Dev.Desc%=VizTouch_Dev,ACPI\VIZ0TSC
+
+[VizTouch_Dev.NT]
+CopyFiles=Drv_Files
+[Drv_Files]
+viztouch.sys
+
+[VizTouch_Dev.NT.HW]
+AddReg=VizTouch_AddReg
+[VizTouch_AddReg]
+HKR,,"UpperFilters",0x00010000,"mshidkmdf"
+
+[VizTouch_Dev.NT.Services]
+AddService=viztouch,0x00000002,VizTouch_Svc
+
+[VizTouch_Svc]
+DisplayName=%Svc.Desc%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\viztouch.sys
+
+[VizTouch_Dev.NT.Wdf]
+KmdfService=viztouch,VizTouch_Wdf
+[VizTouch_Wdf]
+KmdfLibraryVersion=1.11
+
+[Strings]
+Provider="viZ"
+Mfg="viZ"
+Disk="VizTouch disk"
+Dev.Desc="Touch screen (Cypress TrueTouch, bit-bang I2C)"
+Svc.Desc="VizTouch service"
